@@ -934,6 +934,14 @@
 			var ds = ft.d ? $('input[name="doseme"]:checked', f) : null;
 			uygun.forEach(function (r) { if (ds && r[1] !== '' && r[1] !== ds.value) return; if (!tl || r[3] < tl) { tl = r[3]; bulunan = r; } });
 			f.npoOlcu = olcu ? olcu.value : ''; f.npoSatir = bulunan;
+			var boyut = $('[data-boyut]', f);
+			if (boyut) {
+				boyut.hidden = !(bulunan && bulunan[6]);
+				$('[data-boyut-masa]', boyut).textContent = bulunan ? bulunan[6] : '';
+				var etj = $('[data-boyut-etajer]', boyut);
+				etj.hidden = !(bulunan && bulunan[7]);
+				etj.textContent = bulunan && bulunan[7] ? 'Etajer ölçüsü: ' + bulunan[7] : '';
+			}
 			var setKutu = $('[data-set]', f);
 			if (setKutu) {
 				setKutu.hidden = !(bulunan && bulunan[5]);
