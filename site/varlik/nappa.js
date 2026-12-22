@@ -967,6 +967,7 @@
 				if (a[0] === 'kenar' && (!kenar || kenar.hidden)) return;
 				var s = $('input[name="' + a[0] + '"]:checked', f), yaz = $('[data-secilen="' + a[0] + '"]', f);
 				if (yaz) yaz.textContent = s ? '· ' + s.value : '';
+				if (s && s.closest('[data-sabit]')) return;
 				if (s) satir.push((a[0] === 'kenar' ? 'Etajer yönü' : a[1]) + ': ' + s.value);
 				if (a[0] === 'parca' && f.npoOlcu) satir.push('Ölçü: ' + f.npoOlcu);
 			});
