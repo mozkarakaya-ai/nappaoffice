@@ -20,3 +20,9 @@
 }
 
 .npo-teknik__tablo td { white-space: normal; overflow-wrap: anywhere; }
+
+.npo-set__liste { margin: 0; padding: 0 0 0 18px; list-style: disc; font-size: 15px; line-height: 1.6; color: var(--npo-siyah); }
+.npo-set__liste li { margin: 0; padding: 0; }
+.npo-set__liste li::before { content: none; }
+.npo-set__liste + .npo-set__metin { margin-top: 6px; font-size: 14px; color: var(--npo-soluk); }
+.npo-set__satir .npo-set__liste, .npo-set__satir .npo-set__metin { font-size: inherit; color: inherit; margin: 0; }

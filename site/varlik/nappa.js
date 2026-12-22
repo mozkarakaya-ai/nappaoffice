@@ -945,7 +945,16 @@
 			var setKutu = $('[data-set]', f);
 			if (setKutu) {
 				setKutu.hidden = !(bulunan && bulunan[5]);
-				if (bulunan && bulunan[5]) { $('.npo-set__bas', setKutu).textContent = bulunan[4]; $('.npo-set__metin', setKutu).textContent = bulunan[5]; }
+				if (bulunan && bulunan[5]) { $('.npo-set__bas', setKutu).textContent = bulunan[4]; 
+					var kap = $('[data-set-metin]', setKutu), liste = null;
+					kap.textContent = '';
+					bulunan[5].split('\n').forEach(function (x) {
+						var madde = x.indexOf('• ') === 0, el = document.createElement(madde ? 'li' : 'p');
+						el.textContent = madde ? x.slice(2) : x;
+						if (!madde) { el.className = 'npo-set__metin'; kap.appendChild(el); return; }
+						if (!liste) { liste = document.createElement('ul'); liste.className = 'npo-set__liste'; kap.appendChild(liste); }
+						liste.appendChild(el);
+					}); }
 			}
 			var ind = tl && ft.i && ft.n && ft.i < ft.n ? Math.floor((2 * tl * ft.i + ft.n) / (2 * ft.n)) : 0;
 			if (!(ind > 0 && ind < tl)) ind = 0;
@@ -986,7 +995,7 @@
 			}
 			if (fiyat) satir.push('Fiyat: ' + fiyat);
 			satir.push(f.getAttribute('data-url'));
-			if (f.npoSatir && f.npoSatir[5] && f.npoSatir[4] === 'Set içeriği') satir.splice(satir.length - 1, 0, 'Set içeriği: ' + f.npoSatir[5]);
+			if (f.npoSatir && f.npoSatir[5] && f.npoSatir[4] === 'Set içeriği') satir.splice(satir.length - 1, 0, 'Set içeriği:\n' + f.npoSatir[5]);
 			if (dugme) dugme.href = waLink(satir.join('\n'));
 			$$('[data-wa-es]').forEach(function (x) { x.href = waLink(satir.join('\n')); });
 		};
