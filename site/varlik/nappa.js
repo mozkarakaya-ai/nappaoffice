@@ -942,8 +942,13 @@
 				var sec = $('input[name="doseme"]:checked', f);
 				if (sec && sec.disabled) { var ilkAcik = $$('input[name="doseme"]', f).filter(function (x) { return !x.disabled; })[0]; if (ilkAcik) ilkAcik.checked = true; }
 			}
+			var perdeKutu = $('[data-perde]', f), perde = null;
+			if (perdeKutu) {
+				perdeKutu.hidden = !uygun.some(function (r) { return r[8]; });
+				perde = perdeKutu.hidden ? null : $('input[name="perde"]:checked', f);
+			}
 			var ds = ft.d ? $('input[name="doseme"]:checked', f) : null;
-			uygun.forEach(function (r) { if (ds && r[1] !== '' && r[1] !== ds.value) return; if (!tl || r[3] < tl) { tl = r[3]; bulunan = r; } });
+			uygun.forEach(function (r) { if (ds && r[1] !== '' && r[1] !== ds.value) return; if (perde && r[8] && r[8] !== perde.value) return; if (!tl || r[3] < tl) { tl = r[3]; bulunan = r; } });
 			f.npoOlcu = olcu ? olcu.value : ''; f.npoSatir = bulunan;
 			var boyut = $('[data-boyut]', f);
 			if (boyut) {
@@ -992,11 +997,11 @@
 			var aciklama = f.getAttribute('data-aciklama'), fiyat = f.getAttribute('data-fiyat');
 			if (aciklama) satir.push(aciklama);
 			/* 1.3.31 (17 Kas): renk grubu adları üründen (masalar: Ahşap rengi / Metal rengi) */
-			[['parca', 'Model'], ['kenar', 'Kenar tipi'], ['doseme', 'Döşeme'], ['kumas', f.getAttribute('data-etiket-kumas') || 'Döşeme rengi'], ['renk', 'Renk'], ['ayak', f.getAttribute('data-etiket-ayak') || 'Ayak rengi']].forEach(function (a) {
+			[['parca', 'Model'], ['kenar', 'Kenar tipi'], ['perde', 'Perde'], ['doseme', 'Döşeme'], ['kumas', f.getAttribute('data-etiket-kumas') || 'Döşeme rengi'], ['renk', 'Renk'], ['ayak', f.getAttribute('data-etiket-ayak') || 'Ayak rengi']].forEach(function (a) {
 				if (a[0] === 'kenar' && (!kenar || kenar.hidden)) return;
 				var s = $('input[name="' + a[0] + '"]:checked', f), yaz = $('[data-secilen="' + a[0] + '"]', f);
 				if (yaz) yaz.textContent = s ? '· ' + s.value : '';
-				if (s && s.closest('[data-sabit]')) return;
+				if (s && (s.closest('[data-sabit]') || s.closest('[data-perde][hidden]'))) return;
 				if (s) satir.push((a[0] === 'kenar' ? 'Etajer yönü' : a[1]) + ': ' + s.value);
 				if (a[0] === 'parca' && f.npoOlcu) satir.push('Ölçü: ' + f.npoOlcu);
 			});

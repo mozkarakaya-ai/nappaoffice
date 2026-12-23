@@ -28,3 +28,4 @@
 .npo-set__satir .npo-set__liste, .npo-set__satir .npo-set__metin { font-size: inherit; color: inherit; margin: 0; }
 
 .npo-set [data-boyut-etajer]:not([hidden]) { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(138, 109, 59, .18); }
+@media (max-width: 760px) { .npo-urun--tekerlek [data-perde] .npo-secim__izgara { padding: 8px 18px 4px; } }
