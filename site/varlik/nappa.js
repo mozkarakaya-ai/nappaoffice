@@ -416,10 +416,10 @@
 			}
 			kumasG.hidden = true;
 		};
-		// Galerideki masa fotoğrafları "Sol" yöndedir; "Sağ" fotoğrafı data-varyant'tan gelir ve adında yönü taşır.
-		var yonluAd = function (ad) {
+		// Yön fotoğrafa bakana göredir. Galerideki masa fotoğrafı "Sol" yöndedir (sağdaysa data-foto-yon="Sağ").
+		var yonluAd = function (ad, yon) {
 			var k = $('[data-kenar]');
-			return ad && k && k.getAttribute('data-kenar').split('|').indexOf(ad) > -1 ? ad + ' Sol' : ad;
+			return ad && k && k.getAttribute('data-kenar').split('|').indexOf(ad) > -1 ? ad + ' ' + (yon || k.getAttribute('data-foto-yon') || 'Sol') : ad;
 		};
 		var gorselAdi = function (n) {
 			var l = $$('[data-secim] input[name="parca"][data-gorsel="' + n + '"]'), x = l.filter(function (i) { return i.checked; })[0] || l[0];
@@ -472,7 +472,7 @@
 			kumasG.style.setProperty('--npo-vp', [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].join(' '));
 		};
 		g.npoVaryant = function (adres, ad, doku, model) {
-			model = yonluAd(model);
+			model = yonluAd(model, 'Sol');
 			if (!kumasG || !adres) return;
 			var img = $('img', kumasG), yeni = new Image();
 			varyantBekle = adres;
