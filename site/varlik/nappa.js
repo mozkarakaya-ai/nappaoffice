@@ -951,7 +951,8 @@
 				$('[data-boyut-masa]', boyut).textContent = bulunan ? bulunan[6] : '';
 				var etj = $('[data-boyut-etajer]', boyut);
 				etj.hidden = !(bulunan && bulunan[7]);
-				etj.textContent = bulunan && bulunan[7] ? 'Etajer ölçüsü: ' + bulunan[7] : '';
+				$('.npo-set__metin', etj).textContent = bulunan && bulunan[7] ? bulunan[7] : '';
+				$('[data-boyut-bas]', boyut).textContent = (bulunan && /^(Dolap|Sehpa|Etajer)$/.test(bulunan[0]) ? bulunan[0] : 'Masa') + ' ölçüsü';
 			}
 			var setKutu = $('[data-set]', f);
 			if (setKutu) {
