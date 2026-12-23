@@ -416,13 +416,23 @@
 			}
 			kumasG.hidden = true;
 		};
+		// Galerideki masa fotoğrafları "Sol" yöndedir; "Sağ" fotoğrafı data-varyant'tan gelir ve adında yönü taşır.
+		var yonluAd = function (ad) {
+			var k = $('[data-kenar]');
+			return ad && k && k.getAttribute('data-kenar').split('|').indexOf(ad) > -1 ? ad + ' Sol' : ad;
+		};
+		var gorselAdi = function (n) {
+			var l = $$('[data-secim] input[name="parca"][data-gorsel="' + n + '"]'), x = l.filter(function (i) { return i.checked; })[0] || l[0];
+			return x ? x.value : '';
+		};
 		var sec = function (n, model) {
 			if (!kareler[n]) return;
+			var yazi = yonluAd(model === undefined ? gorselAdi(n) : model);
 			kumasKapat();
 			kareler.forEach(function (k, j) { k.classList.toggle('is-aktif', j === n); });
 			kucuk.forEach(function (k, j) { k.classList.toggle('is-aktif', j === n); });
 			if (kucuk[n] && kucuk[n].scrollIntoView && model) kucuk[n].parentNode.scrollLeft = kucuk[n].offsetLeft - 20;
-			if (etiket) { etiket.textContent = model || ''; etiket.classList.toggle('is-gorunur', !!model); }
+			if (etiket) { etiket.textContent = yazi || ''; etiket.classList.toggle('is-gorunur', !!yazi); }
 		};
 		// 15 sn'de bir sonraki görsel (sonsuz döngü); üstte ip gibi ilerleme çizgisi. Model seçilince döngü durur.
 		// Açılış görseli sunucuda seçilir (Tekli varsa onun görseli, 10 Kas 2026); döngü oradan devam eder.
@@ -462,6 +472,7 @@
 			kumasG.style.setProperty('--npo-vp', [s.paddingTop, s.paddingRight, s.paddingBottom, s.paddingLeft].join(' '));
 		};
 		g.npoVaryant = function (adres, ad, doku, model) {
+			model = yonluAd(model);
 			if (!kumasG || !adres) return;
 			var img = $('img', kumasG), yeni = new Image();
 			varyantBekle = adres;
